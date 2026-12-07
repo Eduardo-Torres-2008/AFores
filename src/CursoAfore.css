@@ -1,0 +1,349 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #18181b;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* Fondo de cuadrícula sutil tipo cuaderno de investigación */
+  background-color: #e4e4e7;
+  background-image: 
+    linear-gradient(to right, rgba(24, 24, 27, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.layout-pagina {
+  min-height: 100vh;
+  padding: 44px 20px;
+}
+
+.contenedor-principal {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Encabezado tipo dossier académico oscuro */
+.encabezado {
+  background-color: #18181b;
+  color: #fafafa;
+  padding: 28px 36px;
+  border-radius: 10px 10px 0 0;
+  border-bottom: 4px solid #9f1239; /* Acento vino / borgoña */
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+.etiqueta-superior {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fda4af;
+  background-color: rgba(159, 18, 57, 0.35);
+  border: 1px solid rgba(253, 164, 175, 0.3);
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin: 0 0 12px 0;
+}
+
+.encabezado h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.02em;
+}
+
+/* Barra de fases */
+.barra-progreso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.barra-progreso span {
+  padding: 5px 12px;
+  border-radius: 6px;
+  background-color: #27272a;
+  color: #a1a1aa;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.barra-progreso span.activo {
+  background-color: #9f1239;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(159, 18, 57, 0.4);
+}
+
+.barra-progreso span.completado {
+  background-color: #064e3b;
+  color: #6ee7b7;
+  border: 1px solid #059669;
+  font-weight: 600;
+}
+
+.separador {
+  background: none !important;
+  padding: 0 2px !important;
+  color: #52525b !important;
+}
+
+/* Tarjeta principal conectada al encabezado */
+.tarjeta {
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  padding: 36px 40px;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.25s ease;
+}
+
+.tarjeta:hover {
+  box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.16);
+}
+
+.tarjeta h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 18px 0;
+  color: #18181b;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f4f4f5;
+}
+
+.tarjeta p {
+  line-height: 1.75;
+  font-size: 1.02rem;
+  color: #3f3f46;
+  margin: 0 0 16px 0;
+}
+
+/* Barra superior del curso con cronómetro */
+.barra-superior-curso {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  background-color: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+}
+
+.contador-tema {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #52525b;
+}
+
+.reloj-curso {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #18181b;
+  color: #fafafa;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.reloj-curso:hover {
+  background-color: #27272a;
+  transform: scale(1.03);
+}
+
+.punto-vivo {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #fb7185;
+  box-shadow: 0 0 8px #fb7185;
+}
+
+/* Lista de conceptos con hover interactivo por punto */
+.lista-curso {
+  list-style-type: square;
+  background-color: #fafafa;
+  padding: 20px 24px 20px 40px;
+  border-radius: 8px;
+  border: 1px solid #e4e4e7;
+  border-left: 4px solid #9f1239;
+  line-height: 1.65;
+  color: #27272a;
+  margin: 22px 0;
+}
+
+.lista-curso li {
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.lista-curso li:hover {
+  background-color: #fff1f2;
+  color: #881337;
+  transform: translateX(6px);
+}
+
+.lista-curso li:last-child {
+  margin-bottom: 0;
+}
+
+/* Caja de confirmación */
+.confirmacion {
+  margin-top: 28px;
+  padding: 22px;
+  background-color: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.confirmacion:hover {
+  border-color: #a1a1aa;
+  background-color: #f4f4f5;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #27272a;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.checkbox-label:hover {
+  color: #000000;
+}
+
+.checkbox-label input {
+  margin-top: 3px;
+  width: 17px;
+  height: 17px;
+  accent-color: #9f1239;
+  cursor: pointer;
+}
+
+/* Botones con elevación y sombra en hover */
+.boton {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.boton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.boton-primario {
+  background-color: #18181b;
+  color: #ffffff;
+}
+
+.boton-primario:hover:not(:disabled) {
+  background-color: #27272a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(24, 24, 27, 0.25);
+}
+
+.boton-acento {
+  background-color: #9f1239;
+  color: #ffffff;
+}
+
+.boton-acento:hover:not(:disabled) {
+  background-color: #881337;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(159, 18, 57, 0.32);
+}
+
+.boton-secundario {
+  background-color: #ffffff;
+  border-color: #d4d4d8;
+  color: #3f3f46;
+}
+
+.boton-secundario:hover:not(:disabled) {
+  background-color: #f4f4f5;
+  border-color: #71717a;
+  color: #18181b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.boton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.navegacion-curso {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid #e4e4e7;
+}
+
+/* Resumen de tiempo en el Paso 3 */
+.resumen-tiempo {
+  display: inline-block;
+  background-color: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #881337;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  margin-bottom: 18px;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.2s ease;
+}
+
+.resumen-tiempo:hover {
+  transform: scale(1.02);
+}
+
+@media (max-width: 600px) {
+  .encabezado,
+  .tarjeta {
+    padding: 24px 20px;
+  }
+
+  .barra-superior-curso,
+  .navegacion-curso {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+}
